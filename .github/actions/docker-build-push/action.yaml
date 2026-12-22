@@ -1,0 +1,48 @@
+name: To Practice docker build and push using custome actions 
+
+description: To Practice docker build and push using custom action 
+
+inputs:
+   Docker-username:
+    description: TO get the docker Docker-username
+    required: true
+  
+   Docker-token:
+    description: To get docker password 
+    required: true
+
+   docker-build-context:
+    description: Provide the current docker-build-context
+    required: false
+    default: . 
+
+   docker-image-tag:
+    description: To get the image tag 
+    required: true
+    default: latest
+
+   docker-container-name:
+    description: fetch the container name
+    required: true
+
+   docker-push-status:
+    description: Fetch push status 
+    required: false
+    default: true 
+
+runs:
+   using: "composite"     
+   steps:
+     - name: docker login 
+       uses: docker/login-action@v4
+       with:
+        username: ${{inputs.Docker-username}}
+        password: ${{inputs.Docker-token}}
+     - name: docker build and push 
+       uses: docker/build-push-action@v4
+       with:
+         context: ${{inputs.docker-build-context}}
+         push: ${{inputs.docker-push-status}}
+
+
+      

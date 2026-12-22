@@ -1,0 +1,19 @@
+name: Sample CI for python 
+on:
+  - workflow_dispatch 
+jobs:
+  env:
+    app-name: srisample
+  Build-python-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: To checkout code
+        uses: actions/checkout@v6
+      - name: Build and push application to docker 
+        uses: ./.github/actions/docker-build-push
+        with:
+          Docker-username: ${{var.username}}
+          Docker-token: ${{secrets.password}}
+          docker-image-tag: ${{var.username}}/${{env.app-name}}:${{github.run_id}}
+          docker-container-name: ${{var.container}}
+
