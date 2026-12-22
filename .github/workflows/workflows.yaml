@@ -2,9 +2,11 @@ name: Sample CI for python
 on:
   - workflow_dispatch 
 jobs:
-  env:
-    app-name: srisample
+
+
   Build-python-app:
+    env:
+     app-name: srisample
     runs-on: ubuntu-latest
     steps:
       - name: To checkout code
@@ -12,8 +14,8 @@ jobs:
       - name: Build and push application to docker 
         uses: ./.github/actions/docker-build-push
         with:
-          Docker-username: ${{var.username}}
+          Docker-username: ${{vars.username}}
           Docker-token: ${{secrets.password}}
-          docker-image-tag: ${{var.username}}/${{env.app-name}}:${{github.run_id}}
-          docker-container-name: ${{var.container}}
+          docker-image-tag: ${{vars.username}}/${{env.app-name}}:${{github.run_id}}
+          docker-container-name: ${{vars.container}}
 
