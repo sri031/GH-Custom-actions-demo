@@ -43,6 +43,7 @@ runs:
        with:
          context: ${{inputs.docker-build-context}}
          push: ${{inputs.docker-push-status}}
+         tags: ${{inputs.docker-image-tag}}
 
 
       
